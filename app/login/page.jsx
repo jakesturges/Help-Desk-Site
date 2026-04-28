@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { signIn } from "next-auth/react";
 
-const LoginPage = () => {
+const LoginInner = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const callbackUrl = searchParams.get("callbackUrl") || "/";
@@ -130,6 +130,22 @@ const LoginPage = () => {
         {message ? <p className="mt-3 text-red-400">{message}</p> : null}
       </div>
     </div>
+  );
+};
+
+const LoginPage = () => {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex min-h-[70vh] items-center justify-center px-4 py-10">
+          <div className="w-full max-w-md rounded-2xl border border-white/10 bg-card/70 p-6 shadow-xl backdrop-blur-md">
+            <p>Loading…</p>
+          </div>
+        </div>
+      }
+    >
+      <LoginInner />
+    </Suspense>
   );
 };
 

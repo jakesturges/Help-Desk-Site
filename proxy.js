@@ -1,8 +1,8 @@
 import { withAuth } from "next-auth/middleware";
 import { NextResponse } from "next/server";
 
-export default withAuth(
-  function middleware(req) {
+const authProxy = withAuth(
+  function proxy(req) {
     if (
       req.nextUrl.pathname.startsWith("/CreateUser") &&
       req.nextauth?.token?.role !== "Admin"
@@ -19,4 +19,10 @@ export default withAuth(
   },
 );
 
+export default authProxy;
+export function proxy(req) {
+  return authProxy(req);
+}
+
 export const config = { matcher: ["/CreateUser"] };
+
