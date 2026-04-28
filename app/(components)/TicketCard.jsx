@@ -26,12 +26,15 @@ export const TicketCard = ({ ticket, isAdmin = false }) => {
       <div className="flex mb-3">
         <PriorityDisplay priority={ticket.priority} />
         <div className="ml-auto">
-          {isAdmin ? <DeleteBlock id={ticket._id} /> : null}
+          {isAdmin ? <DeleteBlock id={String(ticket._id)} /> : null}
         </div>
       </div>
       {/* Admin-only: clicking opens edit page */}
       {isAdmin ? (
-        <Link href={`/TicketPage/${ticket._id}`} style={{ display: "contents" }}>
+        <Link
+          href={`/TicketPage/${String(ticket._id)}`}
+          style={{ display: "contents" }}
+        >
           <h4>{ticket.title}</h4>
           <hr className="h-px border-0 bg-white/10 mb-2" />
           <p className="whitespace-pre-wrap">{ticket.description}</p>
